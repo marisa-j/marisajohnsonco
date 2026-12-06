@@ -30,10 +30,11 @@ export default function About() {
               <Photo
                 src={site.portrait}
                 alt="Portrait of Marisa Johnson"
-                width={1200}
-                height={1500}
+                width={1333}
+                height={2000}
                 sizes="(max-width: 860px) 100vw, 40vw"
                 displayHeight="clamp(420px, 48vw, 680px)"
+                position="center 25%"
                 priority
               />
             ) : (

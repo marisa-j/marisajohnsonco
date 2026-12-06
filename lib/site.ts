@@ -15,5 +15,5 @@ export const site = {
   // TODO: drop the résumé PDF into /public and set this to e.g. "/marisa-johnson-resume.pdf".
   resume: "",
   // TODO: drop a portrait into /public/images and set this to e.g. "/images/portrait.jpg".
-  portrait: "",
+  portrait: "/images/portrait.jpg",
 };
