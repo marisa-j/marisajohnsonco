@@ -13,7 +13,7 @@ export const site = {
   linkedin: "",
   instagram: "",
   // TODO: drop the résumé PDF into /public and set this to e.g. "/marisa-johnson-resume.pdf".
-  resume: "",
+  resume: "/marisa-johnson-resume.pdf",
   // TODO: drop a portrait into /public/images and set this to e.g. "/images/portrait.jpg".
   portrait: "/images/portrait.jpg",
 };
