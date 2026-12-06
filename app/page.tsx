@@ -9,6 +9,7 @@ const clients = [
   "Jordan Brand",
   "Apple",
   "Beats by Dre",
+  "Microsoft",
   "Snapchat",
   "Block",
   "Square",
@@ -68,7 +69,7 @@ const projects = [
   {
     client: "City of LA",
     project: "Summits & conventions",
-    note: "Managed sponsorships and production for civic summits and conventions, alongside Mayor Bass’s office and the LA Sports Commission.",
+    note: "Managed sponsorships and production for civic summits and conventions, alongside Mayor Bass’s office and the LA Sports & Entertainment Commission.",
     year: "Civic",
   },
   {
@@ -248,7 +249,7 @@ export default function Home() {
             ))}
             <div className="rule-end dark" />
             <p className="label label-light ink" style={{ margin: "48px 0 0", maxWidth: 820, lineHeight: "24px" }}>
-              Also with Microsoft · Wells Fargo · WNBA · BIG3 · LA Sports Commission · LA84 Foundation · LA28 ·
+              Also with Microsoft · Wells Fargo · WNBA · LA Sports & Entertainment Commission · LA84 Foundation · LA28 ·
               AfroTech
             </p>
           </div>
