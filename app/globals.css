@@ -605,16 +605,13 @@ img {
   object-fit: cover;
   object-position: center 30%;
 }
-/* Darken the top and bottom of the photo so the name and details stay readable. */
+/* With a photo, drop the name and darken only the bottom so the details stay readable. */
+.profile-card.has-photo {
+  justify-content: flex-end;
+}
 .profile-card.has-photo::before {
   z-index: 1;
-  background-image: linear-gradient(
-    to bottom,
-    rgba(20, 18, 16, 0.6) 0%,
-    rgba(20, 18, 16, 0.05) 32%,
-    rgba(20, 18, 16, 0.05) 58%,
-    rgba(20, 18, 16, 0.75) 100%
-  );
+  background-image: linear-gradient(to bottom, transparent 60%, rgba(20, 18, 16, 0.75) 100%);
   background-size: auto;
   -webkit-mask-image: none;
   mask-image: none;

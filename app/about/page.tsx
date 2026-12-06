@@ -36,12 +36,13 @@ export default function About() {
                   sizes="(max-width: 860px) 100vw, 40vw"
                   className="profile-photo"
                 />
-              ) : null}
-              <p className="display profile-name">
-                marisa
-                <br />
-                johnson
-              </p>
+              ) : (
+                <p className="display profile-name">
+                  marisa
+                  <br />
+                  johnson
+                </p>
+              )}
               <div className="profile-foot">
                 <p className="label label-light on-dark-muted">Executive Producer</p>
                 <p className="profile-places">{site.locations}</p>
