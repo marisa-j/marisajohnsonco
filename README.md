@@ -78,6 +78,8 @@ git push -u origin main
    Tip: Vercel's Environment Variables screen accepts a pasted `.env` file, so you can paste the contents of `.env.local` in one go.
 3. Click **Deploy**. Every push to `main` redeploys automatically.
 
+   The Supabase URL and publishable key are also built into `lib/supabase.ts` as defaults, so the contact form works even if these variables are missing. Variables set in Vercel override them.
+
 ### 4. Connect marisajohnson.co
 
 1. In the Vercel project: **Settings → Domains → Add** `marisajohnson.co`, then also add `www.marisajohnson.co` and set it to redirect to `marisajohnson.co`.
