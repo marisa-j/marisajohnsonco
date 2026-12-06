@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Photo from "@/components/Photo";
@@ -6,18 +7,21 @@ import Photo from "@/components/Photo";
 export const metadata: Metadata = {
   title: "How I work",
   description:
-    "Partnership strategy, experiential and creative direction, community and civic work, and advisory. Brands bring Marisa in at the start.",
+    "Partnership strategy, experiential and creative direction, community and civic work, and consulting. Brands bring Marisa in at the start.",
   alternates: { canonical: "/how-i-work" },
 };
 
 const services = [
-  { title: "Partnership strategy", body: "Find and build the partnerships that put a brand in the right rooms." },
+  { title: "Partnership Strategy", body: "Find and build the partnerships that put a brand in the right rooms." },
   {
-    title: "Experiential & creative direction",
+    title: "Experiential & Creative Direction",
     body: "Set the vision, then lead the teams and partners who deliver it.",
   },
-  { title: "Community & civic", body: "Connect brands to neighborhoods, cities and civic partners, credibly." },
-  { title: "Advisory", body: "An ongoing seat at the table while plans take shape." },
+  { title: "Community & Civic", body: "Connect brands to neighborhoods, cities and civic partners, credibly." },
+  {
+    title: "Consulting",
+    body: "I come in early, before briefs are locked and budgets are set, to get in front of the project and shape where it lands.",
+  },
 ];
 
 export default function HowIWork() {
@@ -27,9 +31,7 @@ export default function HowIWork() {
       <main id="main">
         <div className="dots">
           <header className="wrap page-head">
-            <p className="label ink" style={{ margin: "0 0 24px" }}>
-              Services
-            </p>
+            <p className="label ink page-kicker">Services</p>
             <h1 className="display page-title">How I work</h1>
             <p className="page-lede">
               Brands bring me in at the start. I set the strategy, find the partners and lead the teams through to
@@ -38,42 +40,30 @@ export default function HowIWork() {
           </header>
         </div>
 
-        <section className="services" aria-labelledby="engagements">
+        <section id="services" className="services" aria-labelledby="services-heading">
           <div className="wrap">
-            <h2 id="engagements" className="label ink" style={{ margin: "0 0 48px" }}>
-              Engagements
-            </h2>
-            {services.map((s, i) => (
-              <div key={s.title} className="service-row">
-                <span className="label">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="display service-title" style={{ margin: 0 }}>
-                  {s.title}
-                </h3>
-                <p className="service-body" style={{ margin: 0 }}>
-                  {s.body}
-                </p>
-              </div>
-            ))}
-            <div className="rule-end dark" />
-          </div>
-        </section>
-
-        <section className="wrap about" aria-labelledby="about">
-          <div className="split" style={{ alignItems: "end" }}>
-            {/* TODO: replace with a portrait — add /public/images/portrait.jpg and swap this for <Photo /> */}
-            <div className="portrait-placeholder" role="img" aria-label="Portrait of Marisa Johnson (coming soon)" />
-            <div>
-              <h2 id="about" className="label ink" style={{ margin: "0 0 24px" }}>
-                About
+            <div className="section-head">
+              <h2 id="services-heading" className="label ink">
+                Services
               </h2>
-              <p className="display about-lede">
-                Sport, community and culture have shaped my whole life.{" "}
-                <span className="muted">For fifteen years, brands have trusted me to connect them to it.</span>
-              </p>
-              <p className="label label-light" style={{ margin: "40px 0 0" }}>
-                Sport · Community · Civic · Entertainment · Technology
-              </p>
+              <Link className="label text-link" href="/lets-talk">
+                Let&apos;s talk →
+              </Link>
             </div>
+            <ol className="service-list">
+              {services.map((s, i) => (
+                <li key={s.title} className="service-row">
+                  <span className="label service-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="service-main">
+                    <h3 className="display service-title">{s.title}</h3>
+                    <p className="service-body">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="rule-end dark" />
           </div>
         </section>
 

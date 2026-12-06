@@ -62,19 +62,19 @@ const projects = [
   {
     client: "Nike",
     project: ".SWOOSH",
-    note: "Global roadshows and activations across the U.S., EMEA and APAC, through Web3, AI and gaming.",
+    note: "Lead design producer for Nike’s digital innovation platform: product across web and the SNKRS app, and experiential design through Web3 and gaming, including a global roadshow across the U.S., EMEA and APAC.",
     year: "2022–24",
   },
   {
     client: "City of LA",
-    project: "Sports + Entertainment Procurement Summit",
-    note: "Creative strategy and production, with Mayor Bass’s office and the LA Sports Commission.",
+    project: "Summits & conventions",
+    note: "Managed sponsorships and production for civic summits and conventions, alongside Mayor Bass’s office and the LA Sports Commission.",
     year: "Civic",
   },
   {
     client: "Westfield",
-    project: "Juneteenth",
-    note: "Creative direction, floral design and a stage built around storytelling with Taraji P. Henson.",
+    project: "Cultural moments",
+    note: "Led creative strategy and production for Juneteenth and Hispanic Heritage Month, from stage and floral design to talent, including Juneteenth storytelling with Taraji P. Henson.",
     year: "Community",
   },
 ];
@@ -139,11 +139,11 @@ export default function Home() {
 
         <section className="wrap intro">
           <p className="display intro-lede">
-            Fifteen years leading for Nike, Apple, Snap, Block and the City of LA.{" "}
-            <span className="muted">Now I consult — strategy, partnerships and the teams to deliver them.</span>
+            Fifteen years leading brand moments for Nike, Apple, Snap, Block and the City of LA.{" "}
+            <span className="muted">Now I come in early, while the work can still be shaped.</span>
           </p>
-          <Link className="label text-link" href="/how-i-work" style={{ marginTop: 40 }}>
-            Services →
+          <Link className="label text-link" href="/about" style={{ marginTop: 40 }}>
+            More about me →
           </Link>
           <div className="stats">
             {stats.map((s) => (

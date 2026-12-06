@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-type Current = "home" | "services" | "talk";
+type Current = "home" | "services" | "about" | "talk";
 
 export default function Nav({ current }: { current: Current }) {
   const resumeHref = site.resume || "/#experience";
@@ -16,7 +16,7 @@ export default function Nav({ current }: { current: Current }) {
         </Link>
         <Link
           className="label hide-sm"
-          href="/how-i-work"
+          href="/how-i-work#services"
           aria-current={current === "services" ? "page" : undefined}
         >
           Services
@@ -24,13 +24,12 @@ export default function Nav({ current }: { current: Current }) {
         <Link className="label hide-sm" href="/#experience">
           Experience
         </Link>
+        <Link className="label hide-sm" href="/about" aria-current={current === "about" ? "page" : undefined}>
+          About
+        </Link>
         <a className="label hide-sm" href={resumeHref} {...(site.resume ? { download: true } : {})}>
           Résumé ↓
         </a>
-        <span className="label label-light nav-status hide-sm">
-          <span className="dot" aria-hidden="true" />
-          Available for consulting
-        </span>
         <Link className="cta" href="/lets-talk" aria-current={current === "talk" ? "page" : undefined}>
           Let&apos;s talk
         </Link>

@@ -160,14 +160,9 @@ img {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.nav-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ash);
-}
-.nav-status .dot {
-  background: var(--ink);
+/* Keep anchored sections clear of the sticky nav. */
+[id] {
+  scroll-margin-top: 96px;
 }
 .cta {
   display: inline-flex;
@@ -195,12 +190,14 @@ img {
 
 /* ---------- Home ---------- */
 .hero {
-  min-height: 860px;
+  /* Size to the screen so the name and the title line land above the fold
+     on laptops, phones and tall/wide monitors alike. */
+  min-height: clamp(400px, calc(100svh - 200px), 700px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: 160px;
-  padding-bottom: 72px;
+  padding-top: 96px;
+  padding-bottom: 56px;
 }
 .hero-name {
   font-family: var(--font-display);
@@ -330,6 +327,9 @@ img {
   gap: 24px;
   flex-wrap: wrap;
   margin-bottom: 48px;
+}
+.section-head h2 {
+  margin: 0;
 }
 .section-title {
   margin: 0;
@@ -510,6 +510,9 @@ img {
   padding-top: 200px;
   padding-bottom: 160px;
 }
+.page-kicker {
+  margin: 0 0 24px;
+}
 .page-title {
   margin: 0;
   font-size: clamp(56px, 10vw, 152px);
@@ -530,21 +533,35 @@ img {
   background: var(--sand);
   padding: 144px 0;
 }
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .service-row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: baseline;
-  padding: 32px 0;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: start;
+  padding: 28px 0;
   border-top: 1px solid var(--ash);
   color: var(--ink);
 }
+.service-index {
+  padding-top: 10px;
+}
+.service-main {
+  min-width: 0;
+}
 .service-title {
+  margin: 0;
   font-size: clamp(24px, 2.6vw, 36px);
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 .service-body {
+  margin: 8px 0 0;
+  max-width: 52ch;
   font-size: 17px;
   line-height: 1.55;
 }
@@ -553,9 +570,77 @@ img {
   padding-top: 176px;
   padding-bottom: 176px;
 }
-.portrait-placeholder {
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: 48px 72px;
+  align-items: start;
+}
+.profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
   aspect-ratio: 4 / 5;
-  background: var(--stone);
+  width: 100%;
+  max-height: 680px;
+  padding: 36px 32px;
+  border-radius: 2px;
+  background: var(--night);
+  color: var(--paper);
+  overflow: hidden;
+}
+.profile-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(199, 191, 178, 0.55) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 70%);
+  pointer-events: none;
+}
+.profile-name,
+.profile-foot {
+  position: relative;
+}
+.profile-name {
+  margin: 0;
+  font-size: clamp(52px, 5.4vw, 88px);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  color: var(--paper);
+}
+.profile-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-dark);
+}
+.profile-foot p {
+  margin: 0;
+}
+.profile-places {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--paper);
+}
+.profile-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--stone);
+}
+.profile-status .dot {
+  margin-top: 6px;
+  background: var(--paper);
+}
+.about-kicker {
+  margin: 0 0 24px;
 }
 .about-lede {
   margin: 0;
@@ -564,6 +649,12 @@ img {
   line-height: 1.22;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+.about-tags {
+  margin: 40px 0 0;
+}
+.about-cta {
+  margin-top: 36px;
 }
 
 /* ---------- Contact form ---------- */
@@ -637,8 +728,9 @@ img {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero {
-    min-height: 70vh;
-    padding-top: 120px;
+    min-height: clamp(360px, calc(100svh - 220px), 620px);
+    padding-top: 72px;
+    padding-bottom: 40px;
   }
   .hero-name {
     white-space: normal;
@@ -671,12 +763,19 @@ img {
   .xrow.project .year {
     text-align: left !important;
   }
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .profile-card {
+    aspect-ratio: 5 / 4;
+    max-height: none;
+    padding: 28px 24px;
+  }
   .service-row {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 8px 12px;
-  }
-  .service-body {
-    grid-column: 2;
+    padding: 24px 0;
   }
   .quote {
     padding: 128px 0;
