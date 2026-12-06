@@ -42,7 +42,7 @@ export default function LetsTalk() {
               height={886}
               sizes="(max-width: 1280px) 100vw, 1216px"
               displayHeight="clamp(300px, 48vw, 680px)"
-              caption="Nike · .SWOOSH"
+              caption="Nike .SWOOSH"
             />
           </div>
         </section>

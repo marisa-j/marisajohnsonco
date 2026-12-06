@@ -94,7 +94,7 @@ const roles = [
   },
   {
     years: "2022–2024",
-    org: "Nike · .SWOOSH",
+    org: "Nike .SWOOSH",
     role: "Lead Design Producer",
     note: "Roadshows, keynotes and athlete activations for Nike’s next 50 years.",
   },
