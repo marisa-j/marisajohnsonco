@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Secrets — never commit real keys
+.env
+.env.local
+.env.*.local
+.claude/
