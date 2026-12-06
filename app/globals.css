@@ -160,6 +160,102 @@ img {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+/* ---------- Mobile menu ---------- */
+.mobile-menu {
+  display: none;
+}
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-icon {
+  overflow: visible;
+}
+.menu-line {
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu-toggle[aria-expanded="true"] .menu-line.top {
+  transform: translateY(4px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-line.bottom {
+  transform: translateY(-4px) rotate(-45deg);
+}
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 16px 16px max(32px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border-top: 1px solid var(--stone);
+}
+.menu-panel[hidden] {
+  display: none;
+}
+.menu-panel[data-open="true"] {
+  animation: menu-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-list li {
+  border-bottom: 1px solid var(--stone);
+}
+.nav-links .menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.nav-links .menu-link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+.menu-cta {
+  justify-content: center;
+  min-height: 52px;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-line,
+  .menu-panel[data-open="true"] {
+    transition: none;
+    animation: none;
+  }
+}
+
 /* Keep anchored sections clear of the sticky nav. */
 [id] {
   scroll-margin-top: 96px;
@@ -760,6 +856,9 @@ img {
   }
   .hide-sm {
     display: none !important;
+  }
+  .mobile-menu {
+    display: block;
   }
   .split {
     grid-template-columns: minmax(0, 1fr);
