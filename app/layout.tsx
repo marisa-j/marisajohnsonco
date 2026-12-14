@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${interTight.variable} ${fraunces.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${interTight.variable} ${fraunces.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
