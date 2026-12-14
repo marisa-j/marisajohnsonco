@@ -10,6 +10,6 @@ export const site = {
   locations: "Remote · LA · Houston",
   availability: "Available for consulting and advisory engagements",
   linkedin: "https://www.linkedin.com/in/marisa-johnson-88175a9/",
-  // TODO: drop the résumé PDF into /public and set this to e.g. "/marisa-johnson-resume.pdf".
-  resume: "",
+  // Résumé PDF lives in /public. Replace that file to update the download.
+  resume: "/Marisa_Johnson_Resume.pdf",
 };
