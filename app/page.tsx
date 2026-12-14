@@ -142,7 +142,7 @@ export default function Home() {
             Fifteen years leading for Nike, Apple, Snap, Block and the City of LA.{" "}
             <span className="muted">Now I consult — strategy, partnerships and the teams to deliver them.</span>
           </p>
-          <Link className="label text-link" href="/how-i-work" style={{ marginTop: 40 }}>
+          <Link className="label text-link" href="/how-i-work#services" style={{ marginTop: 40 }}>
             Services →
           </Link>
           <div className="stats">

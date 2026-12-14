@@ -38,10 +38,10 @@ export default function HowIWork() {
           </header>
         </div>
 
-        <section className="services" aria-labelledby="engagements">
+        <section className="services" aria-labelledby="services">
           <div className="wrap">
-            <h2 id="engagements" className="label ink" style={{ margin: "0 0 48px" }}>
-              Engagements
+            <h2 id="services" className="label ink" style={{ margin: "0 0 48px" }}>
+              Services
             </h2>
             {services.map((s, i) => (
               <div key={s.title} className="service-row">

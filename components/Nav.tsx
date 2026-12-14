@@ -16,7 +16,7 @@ export default function Nav({ current }: { current: Current }) {
         </Link>
         <Link
           className="label hide-sm"
-          href="/how-i-work"
+          href="/how-i-work#services"
           aria-current={current === "services" ? "page" : undefined}
         >
           Services
