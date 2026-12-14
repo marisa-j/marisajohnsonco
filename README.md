@@ -16,7 +16,7 @@ app/
   globals.css            All styles and colour tokens
   layout.tsx             Fonts, SEO metadata
 components/              Nav, Footer, Photo
-lib/site.ts              Email, LinkedIn, Instagram, résumé link — edit here
+lib/site.ts              Email, LinkedIn, résumé link — edit here
 lib/supabase.ts          Server-only Supabase client
 public/images/           Project photos
 supabase/migrations/     Database schema
@@ -100,6 +100,6 @@ The site links to `marisa@marisajohnson.co`. Make sure that mailbox exists (Goog
 ## Still to fill in
 
 - **Résumé PDF:** put it in `public/` and set `resume` in `lib/site.ts`. Until then the "Résumé" link scrolls to Experience and the download button is hidden.
-- **LinkedIn / Instagram URLs:** set in `lib/site.ts`. They show as plain text until then.
+- **LinkedIn URL:** set in `lib/site.ts`.
 - **Portrait** on How I work: currently a placeholder block (see the TODO in `app/how-i-work/page.tsx`).
 - **Email alerts for new form submissions** (optional): add a Supabase Database Webhook or an email service such as Resend.
