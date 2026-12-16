@@ -9,11 +9,8 @@ export const site = {
     "Executive producer, brand partnerships and experiential strategy for Nike, Apple, Snap, Block and the City of LA. Now consulting. Remote · LA · Houston.",
   locations: "Remote · LA · Houston",
   availability: "Available for consulting",
-  // TODO: add real profile URLs. Links stay plain text until these are set.
-  linkedin: "",
-  instagram: "",
-  // TODO: drop the résumé PDF into /public and set this to e.g. "/marisa-johnson-resume.pdf".
-  resume: "/marisa-johnson-resume.pdf",
-  // TODO: drop a portrait into /public/images and set this to e.g. "/images/portrait.jpg".
+  linkedin: "https://www.linkedin.com/in/marisa-johnson-88175a9/",
+  // Résumé PDF lives in /public. Replace that file to update the download.
+  resume: "/Marisa_Johnson_Resume.pdf",
   portrait: "/images/portrait.jpg",
 };

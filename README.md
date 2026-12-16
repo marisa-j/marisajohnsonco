@@ -16,8 +16,9 @@ app/
   globals.css            All styles and colour tokens
   layout.tsx             Fonts, SEO metadata
 components/              Nav, Footer, Photo
-lib/site.ts              Email, LinkedIn, Instagram, résumé link — edit here
+lib/site.ts              Email, LinkedIn, résumé link — edit here
 lib/supabase.ts          Server-only Supabase client
+lib/email.ts             Emails form submissions via Resend
 public/images/           Project photos
 supabase/migrations/     Database schema
 ```
@@ -97,11 +98,23 @@ git push -u origin main
 
 The site links to `marisa@marisajohnson.co`. Make sure that mailbox exists (Google Workspace, Fastmail, iCloud custom domain, etc.) and that its MX records stay in place when you change the DNS above.
 
+### Contact form email (Resend)
+
+Each Let's talk submission is emailed to `site.email` (Reply-To is the visitor) and also saved in Supabase. Either one succeeding counts as sent.
+
+1. Create a free account at resend.com.
+2. **Domains → Add domain** → `marisajohnson.co`. Add the DNS records Resend shows at your DNS provider (they sit on a `send` / `resend._domainkey` name, so your existing email MX records are untouched). Wait for **Verified**.
+3. **API Keys → Create** (permission: Sending access). Copy the `re_…` key.
+4. Vercel → Project → Settings → Environment Variables: add `RESEND_API_KEY` = that key (Production and Preview), then redeploy.
+5. Send a test from /lets-talk. If it doesn't arrive, check Vercel → Logs for "Contact email failed".
+
+Sender defaults to `website@marisajohnson.co`; set `CONTACT_FROM` to change it.
+
 ---
 
 ## Still to fill in
 
 - **Résumé PDF:** put it in `public/` and set `resume` in `lib/site.ts`. Until then the "Résumé" link scrolls to Experience and the download button is hidden.
-- **LinkedIn / Instagram URLs:** set in `lib/site.ts`. They show as plain text until then.
+- **LinkedIn URL:** set in `lib/site.ts`.
 - **Portrait** on How I work: currently a placeholder block (see the TODO in `app/how-i-work/page.tsx`).
-- **Email alerts for new form submissions** (optional): add a Supabase Database Webhook or an email service such as Resend.
+- **Contact form email:** see "Contact form email (Resend)" above.

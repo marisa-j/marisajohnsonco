@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { getSupabase } from "@/lib/supabase";
+import { emailSubmission } from "@/lib/email";
 import { site } from "@/lib/site";
 
 type Fields = { name: string; email: string; message: string };
@@ -38,9 +39,26 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   if (Object.keys(fieldErrors).length) return { status: "error", fieldErrors, values };
 
+  // Email it to Marisa and save a copy in Supabase. Either one landing counts as sent.
+  const ua = (await headers()).get("user-agent")?.slice(0, 500) ?? null;
   const supabase = getSupabase();
-  if (!supabase) {
-    console.error("Contact form: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY are not set.");
+  const [emailed, saved] = await Promise.all([
+    emailSubmission(values),
+    supabase
+      ? supabase
+          .from("contact_submissions")
+          .insert({ ...values, user_agent: ua })
+          .then(({ error }) => {
+            if (error) console.error("Contact form insert failed:", error.message);
+            return error ? "failed" : "sent";
+          })
+      : Promise.resolve("skipped" as const),
+  ]);
+
+  if (emailed === "sent" || saved === "sent") return { status: "success" };
+
+  if (emailed === "skipped" && saved === "skipped") {
+    console.error("Contact form: neither RESEND_API_KEY nor SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY is set.");
     return {
       status: "error",
       values,
@@ -48,17 +66,9 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     };
   }
 
-  const ua = (await headers()).get("user-agent")?.slice(0, 500) ?? null;
-  const { error } = await supabase.from("contact_submissions").insert({ ...values, user_agent: ua });
-
-  if (error) {
-    console.error("Contact form insert failed:", error.message);
-    return {
-      status: "error",
-      values,
-      message: `Something went wrong sending that. Please try again, or email ${site.email}.`,
-    };
-  }
-
-  return { status: "success" };
+  return {
+    status: "error",
+    values,
+    message: `Something went wrong sending that. Please try again, or email ${site.email}.`,
+  };
 }

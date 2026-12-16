@@ -1,25 +1,11 @@
 import { site } from "@/lib/site";
 
 function Socials() {
-  if (!site.linkedin && !site.instagram) return <span>LinkedIn · Instagram</span>;
+  if (!site.linkedin) return null;
   return (
-    <span>
-      {site.linkedin ? (
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-      ) : (
-        "LinkedIn"
-      )}
-      {" · "}
-      {site.instagram ? (
-        <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-          Instagram
-        </a>
-      ) : (
-        "Instagram"
-      )}
-    </span>
+    <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+      LinkedIn
+    </a>
   );
 }
 
